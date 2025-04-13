@@ -1,0 +1,35 @@
+receivers:
+  postgresql:
+    endpoint: postgres.postgres.svc.cluster.local:5432
+    username: demo
+    password: pass
+    databases:
+      - mydb
+    collection_interval: 10s
+    tls:
+      insecure: true
+  filelog/postgresql:
+    include: /var/log/postgresql/postgresql.log
+    start_at: beginning
+
+processors:
+  batch:
+    send_batch_size: 10000
+    send_batch_max_size: 11000
+    timeout: 10s
+
+exporters:
+  debug:
+    verbosity: detailed
+  prometheusremotewrite:
+    endpoint: "http://prometheus.observability.svc.cluster.local:9090/api/v1/write"
+
+service:
+  pipelines:
+    metrics:
+      receivers: [postgresql]
+      exporters: [debug, prometheusremotewrite]
+    logs:
+      receivers: [filelog/postgresql]
+      processors: [batch]
+      exporters: [debug]
