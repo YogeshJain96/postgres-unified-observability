@@ -23,13 +23,13 @@ spec:
           volumeMounts:
             - name: otel-config-vol
               mountPath: /etc/otel
-            # - name: postgres-log-vol
-            #   mountPath: /var/log/postgresql
+            - name: all-logs
+              mountPath: /var/log/
       volumes:
         - name: otel-config-vol
           configMap:
             name: otel-collector-config
-        # - name: postgres-log-vol
-        #   hostPath:
-        #     path: /var/log/postgresql
-        #     type: Directory
+        - name: all-logs
+          hostPath:
+            path: /var/log
+            type: Directory

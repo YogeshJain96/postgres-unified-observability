@@ -9,7 +9,7 @@ receivers:
     tls:
       insecure: true
   filelog/postgresql:
-    include: /var/log/postgresql/postgresql.log
+    include: /var/log/pods/postgres*/postgres/*.log
     start_at: beginning
 
 processors:
@@ -22,7 +22,9 @@ exporters:
   debug:
     verbosity: detailed
   prometheusremotewrite:
-    endpoint: "http://prometheus.observability.svc.cluster.local:9090/api/v1/write"
+    endpoint: http://prometheus.observability.svc.cluster.local:9090/api/v1/write
+  loki:
+      endpoint: http://loki.observability.svc.cluster.local:3100/loki/api/v1/push
 
 service:
   pipelines:
@@ -32,4 +34,4 @@ service:
     logs:
       receivers: [filelog/postgresql]
       processors: [batch]
-      exporters: [debug]
+      exporters: [debug, loki]
