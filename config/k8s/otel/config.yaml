@@ -1,4 +1,7 @@
 receivers:
+  otlp:
+    protocols:
+      grpc:
   postgresql:
     endpoint: postgres.postgres.svc.cluster.local:5432
     username: demo
@@ -29,9 +32,10 @@ exporters:
 service:
   pipelines:
     metrics:
-      receivers: [postgresql]
+      receivers: [otlp, postgresql]
+      processors: [batch]
       exporters: [debug, prometheusremotewrite]
     logs:
-      receivers: [filelog/postgresql]
+      receivers: [otlp, filelog/postgresql]
       processors: [batch]
       exporters: [debug, loki]
