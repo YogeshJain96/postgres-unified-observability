@@ -67,3 +67,16 @@ pgbench -j 2 -c 10 -T 100 postgres
 ```
 
 Check for `cnpg_backends_total` metric
+
+#### View grafana
+
+```sh
+kubectl port-forward svc/prometheus-community-grafana 3000:80
+```
+
+```
+username: admin
+password: prom-operator
+```
+
+CNPG Grafana Dashboard: https://github.com/cloudnative-pg/grafana-dashboards/blob/main/charts/cluster/grafana-dashboard.json
