@@ -1,0 +1,11 @@
+apiVersion: v1
+kind: Pod 
+metadata:
+  name: curl-metrics
+spec:
+  containers:
+  - name: curl
+    image: curlimages/curl:8.2.1
+    command: ['sleep', '3600']
+
+# kubectl exec -ti curl-metrics -- curl -s <pod_ip>:9187/metrics

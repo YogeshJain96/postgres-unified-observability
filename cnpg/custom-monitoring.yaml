@@ -1,0 +1,16 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: custom-monitoring
+  namespace: default
+  labels:
+    cnpg.io/reload: ""
+data:
+  custom-queries: |
+    custom_demo:
+      query: "SELECT 999 as custom;"
+
+      metrics:
+        - custom:
+            usage: "GAUGE"
+            description: "Custom metric"

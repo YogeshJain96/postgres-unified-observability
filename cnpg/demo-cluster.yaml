@@ -1,0 +1,14 @@
+apiVersion: postgresql.cnpg.io/v1
+kind: Cluster
+metadata:
+  name: pg-nepal
+spec:
+  instances: 3
+  imageName: ghcr.io/cloudnative-pg/postgresql:16.8
+  storage:
+    size: 1Gi
+  monitoring:
+    enablePodMonitor: true
+    customQueriesConfigMap:
+      - name: custom-monitoring
+        key: custom-queries
