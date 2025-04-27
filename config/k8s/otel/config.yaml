@@ -40,6 +40,9 @@ processors:
     metrics:
       metric:
         - 'HasAttrOnDatapoint("application_name", "cnpg_metrics_exporter")'
+    logs:
+      log_record:
+        - 'IsMatch(body, ".*pgbench.*")'
 exporters:
   debug:
     verbosity: detailed
@@ -61,14 +64,14 @@ service:
     metrics/cnpg:
       receivers: [prometheus_simple/cnpg]
       processors: [batch, attributes/cnpg, filter/cnpg]
-      exporters: [prometheusremotewrite, debug]
+      exporters: [prometheusremotewrite]
     logs/external:
       receivers: [otlp/external]
       processors: [batch, attributes/external]
       exporters: [loki]
     logs/cnpg:
       receivers: [filelog/cnpg]
-      processors: [batch, attributes/cnpg]
+      processors: [batch, attributes/cnpg, filter/cnpg]
       exporters: [loki]
     # logs:
     #   receivers: [filelog/postgresql]
