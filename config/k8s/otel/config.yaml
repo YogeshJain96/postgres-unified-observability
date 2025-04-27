@@ -35,6 +35,11 @@ processors:
       - key: source
         value: "external"
         action: insert
+  filter/cnpg:
+    error_mode: ignore
+    metrics:
+      metric:
+        - 'HasAttrOnDatapoint("application_name", "cnpg_metrics_exporter")'
 exporters:
   debug:
     verbosity: detailed
@@ -55,8 +60,8 @@ service:
       exporters: [prometheusremotewrite]
     metrics/cnpg:
       receivers: [prometheus_simple/cnpg]
-      processors: [batch, attributes/cnpg]
-      exporters: [prometheusremotewrite]
+      processors: [batch, attributes/cnpg, filter/cnpg]
+      exporters: [prometheusremotewrite, debug]
     logs/external:
       receivers: [otlp/external]
       processors: [batch, attributes/external]
