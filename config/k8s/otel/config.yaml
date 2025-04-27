@@ -1,7 +1,10 @@
 receivers:
-  otlp:
+  otlp/external:
     protocols:
       grpc:
+  prometheus_simple/cnpg:
+    collection_interval: 10s
+    endpoint: "10.244.0.14:9187"
   postgresql:
     endpoint: postgres.postgres.svc.cluster.local:5432
     username: demo
@@ -14,13 +17,24 @@ receivers:
   filelog/postgresql:
     include: /var/log/pods/postgres*/postgres/*.log
     start_at: beginning
-
+  filelog/cnpg:
+    include: /var/log/pods/default*/postgres/*.log
+    start_at: beginning
 processors:
   batch:
     send_batch_size: 10000
     send_batch_max_size: 11000
     timeout: 10s
-
+  attributes/cnpg:
+    actions:
+      - key: resource_id
+        value: "cnpg"
+        action: insert
+  attributes/external:
+    actions:
+      - key: source
+        value: "external"
+        action: insert
 exporters:
   debug:
     verbosity: detailed
@@ -31,11 +45,27 @@ exporters:
 
 service:
   pipelines:
-    metrics:
-      receivers: [otlp, postgresql]
-      processors: [batch]
-      exporters: [debug, prometheusremotewrite]
-    logs:
-      receivers: [otlp, filelog/postgresql]
-      processors: [batch]
-      exporters: [debug, loki]
+    # metrics:
+    #   receivers: [postgresql]
+    #   processors: [batch]
+    #   exporters: [prometheusremotewrite]
+    metrics/external:
+      receivers: [otlp/external]
+      processors: [batch, attributes/external]
+      exporters: [prometheusremotewrite]
+    metrics/cnpg:
+      receivers: [prometheus_simple/cnpg]
+      processors: [batch, attributes/cnpg]
+      exporters: [prometheusremotewrite]
+    logs/external:
+      receivers: [otlp/external]
+      processors: [batch, attributes/external]
+      exporters: [loki]
+    logs/cnpg:
+      receivers: [filelog/cnpg]
+      processors: [batch, attributes/cnpg]
+      exporters: [loki]
+    # logs:
+    #   receivers: [filelog/postgresql]
+    #   processors: [batch]
+    #   exporters: [loki]
