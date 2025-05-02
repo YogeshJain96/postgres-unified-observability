@@ -48,7 +48,7 @@ kubectl apply -f cnpg/custom-monitoring.yaml
 ```
 
 ```sh
-kubectl apply -f cnpg/curl-metric.yaml
+kubectl apply -f cnpg/curl-metrics.yaml
 ```
 
 ```sh

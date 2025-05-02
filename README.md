@@ -1,6 +1,10 @@
 # Observability
 
 ```sh
+kind create cluster
+```
+
+```sh
 kustomize build config/k8s/ | kubectl apply -f -
 ```
 
