@@ -1,5 +1,7 @@
 # Observability
 
+![PG-Conf-Nepal-Demo-Flow.svg](PG-Conf-Nepal-Demo-Flow.svg)
+
 ```sh
 kind create cluster
 ```
