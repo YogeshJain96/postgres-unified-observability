@@ -1,6 +1,6 @@
 # Unified Observability Demo
 
-![PG-Conf-Nepal-Demo-Flow.png](PG-Conf-Nepal-Demo.png)
+![Demo.png](Demo.png)
 
 ```sh
 kind create cluster
