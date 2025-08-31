@@ -1,0 +1,5 @@
+global:
+  storageClass: standard # kubectl get storageclass -o jsonpath='{.items[0].metadata.name}'
+
+clickhouse:
+  installCustomStorageClass: true

@@ -1,0 +1,73 @@
+receivers:
+  sqlquery:
+    driver: postgres
+    collection_interval: 5s
+    datasource: "host=cnpg-cluster-rw.cnpg-demo.svc.cluster.local port=5432 user=demouser password=demopass dbname=appdb sslmode=disable"
+    queries:
+      - sql: "SELECT count(*) as total_connections FROM pg_stat_activity"
+        metrics:
+          - metric_name: pg.connections
+            value_column: total_connections
+            description: "Total active connections"
+            unit: "1"
+      - sql: "SELECT datname, pg_database_size(datname) as size_bytes FROM pg_database"
+        metrics:
+          - metric_name: pg.database.size
+            value_column: size_bytes
+            attribute_columns: [datname]
+            description: "Database size in bytes"
+            unit: "By"
+      - sql: "SELECT sum(xact_commit) as commits FROM pg_stat_database"
+        metrics:
+          - metric_name: pg.commits
+            value_column: commits
+            description: "Total committed transactions"
+            unit: "1"
+      - sql: "SELECT sum(xact_rollback) as rollbacks FROM pg_stat_database"
+        metrics:
+          - metric_name: pg.rollbacks
+            value_column: rollbacks
+            description: "Total rolled back transactions"
+            unit: "1"
+      - sql: "SELECT sum(tup_inserted) as inserts FROM pg_stat_database"
+        metrics:
+          - metric_name: pg.inserts
+            value_column: inserts
+            description: "Total rows inserted"
+            unit: "1"
+      - sql: "SELECT sum(tup_deleted) as deletes FROM pg_stat_database"
+        metrics:
+          - metric_name: pg.deletes
+            value_column: deletes
+            description: "Total rows deleted"
+            unit: "1"
+  filelog/cnpg:
+    include: /var/log/pods/cnpg-demo*/postgres/*.log
+    start_at: beginning
+processors:
+  batch:
+    send_batch_size: 10000
+    send_batch_max_size: 11000
+    timeout: 10s
+  attributes/cnpg:
+    actions:
+      - key: resource_id
+        value: "cnpg-demo"
+        action: insert
+exporters:
+  debug:
+    verbosity: detailed
+  otlp:
+    endpoint: "http://signoz-otel-collector.signoz.svc.cluster.local:4317"
+    tls:
+      insecure: true
+service:
+  pipelines:
+    metrics/cnpg:
+      receivers: [sqlquery]
+      processors: [batch, attributes/cnpg]
+      exporters: [debug, otlp]
+    logs/cnpg:
+      receivers: [filelog/cnpg]
+      processors: [batch, attributes/cnpg]
+      exporters: [debug, otlp]

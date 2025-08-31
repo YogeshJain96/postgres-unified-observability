@@ -4,7 +4,7 @@
 
 ```sh
 kubectl apply --server-side -f \
-  https://raw.githubusercontent.com/cloudnative-pg/cloudnative-pg/release-1.25/releases/cnpg-1.25.1.yaml
+  https://raw.githubusercontent.com/cloudnative-pg/cloudnative-pg/release-1.27/releases/cnpg-1.27.0.yaml
 ```
 
 #### Verify deployment
@@ -29,7 +29,8 @@ helm upgrade --install \
 
 ```sh
 kubectl apply -f cnpg/demo-cluster.yaml
-```
+
+kubectl cnpg status demo
 
 #### Create table - add some data
 
@@ -52,7 +53,7 @@ kubectl apply -f cnpg/curl-metrics.yaml
 ```
 
 ```sh
-kubectl exec -ti curl-metrics -- curl -s <pod_ip>:9187/metrics | grep demo
+kubectl exec -ti curl-metrics -- curl -s 10.244.0.23:9187/metrics | grep demo
 ```
 
 ```sh

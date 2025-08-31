@@ -14,3 +14,10 @@ data:
         - custom:
             usage: "GAUGE"
             description: "Custom metric"
+    # pghyd_demo:
+    #   query: "SELECT 121 as participants;"
+
+    #   metrics:
+    #     - participants:
+    #         usage: "GAUGE"
+    #         description: "Number of participants in pghyd"
