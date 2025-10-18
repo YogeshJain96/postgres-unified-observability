@@ -8,4 +8,4 @@ spec:
     image: curlimages/curl:8.2.1
     command: ['tail', '-f', '/dev/null']
 
-# kubectl exec -ti curl-metrics -- curl 10.0.37.216:8393/metrics
+# kubectl exec -ti curl-metrics -- curl 10.244.0.17:9187/metrics | grep pgconf_eu_demo_custom

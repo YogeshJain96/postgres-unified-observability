@@ -30,7 +30,7 @@ helm upgrade --install \
 ```sh
 kubectl apply -f cnpg/demo-cluster.yaml
 
-kubectl cnpg status demo
+kubectl cnpg status pgconf-eu-demo
 
 #### Create table - add some data
 

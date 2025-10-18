@@ -5,15 +5,14 @@ receivers:
   prometheus_simple/cnpg:
     collection_interval: 10s
     endpoint: "10.244.0.20:9187"
-  postgresql:
-    endpoint: postgres.postgres.svc.cluster.local:5432
-    username: demo
-    password: pass
-    databases:
-      - mydb
-    collection_interval: 10s
-    tls:
-      insecure: true
+  sqlquery/cnpg:
+    driver: postgres
+    datasource: "host=pgconf-eu-demo-r.default.svc.cluster.local port=5432 user=otel password=otel sslmode=disable"
+    queries:
+      - sql: "select 111 as count"
+        metrics:
+          - metric_name: sqlquery.demo.custom
+            value_column: "count"
   filelog/postgresql:
     include: /var/log/pods/postgres*/postgres/*.log
     start_at: beginning
@@ -58,7 +57,7 @@ service:
       processors: [batch, attributes/external]
       exporters: [prometheusremotewrite]
     metrics/cnpg:
-      receivers: [prometheus_simple/cnpg]
+      receivers: [sqlquery/cnpg, prometheus_simple/cnpg]
       processors: [batch, attributes/cnpg]
       exporters: [prometheusremotewrite]
     logs/external:

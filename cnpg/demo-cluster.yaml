@@ -12,3 +12,28 @@ spec:
     customQueriesConfigMap:
       - name: custom-monitoring
         key: custom-queries
+  bootstrap:
+    initdb:
+      database: otel
+      owner: otel
+      secret:
+        name: otel-user-pass
+  managed:
+    roles:
+      - comment: Role for monitoring user
+        connectionLimit: 20
+        ensure: present
+        inherit: true
+        login: true
+        superuser: true
+        name: otel
+        passwordSecret:
+          name: otel-user-pass
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: otel-user-pass
+data:
+  password: b3RlbA==
+  username: b3RlbA==
