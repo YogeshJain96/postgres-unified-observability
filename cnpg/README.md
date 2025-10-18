@@ -65,6 +65,7 @@ kubectl port-forward svc/prometheus-community-kube-prometheus 9090
 ```sh
 pgbench -i postgres
 pgbench -j 2 -c 10 -T 100 postgres
+pgbench -i -I d
 ```
 
 Check for `cnpg_backends_total` metric

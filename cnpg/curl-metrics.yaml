@@ -6,6 +6,6 @@ spec:
   containers:
   - name: curl
     image: curlimages/curl:8.2.1
-    command: ['sleep', '3600']
+    command: ['tail', '-f', '/dev/null']
 
-# kubectl exec -ti curl-metrics -- curl -s <pod_ip>:9187/metrics
+# kubectl exec -ti curl-metrics -- curl 10.0.37.216:8393/metrics

@@ -7,17 +7,16 @@ metadata:
     cnpg.io/reload: ""
 data:
   custom-queries: |
-    custom_demo:
-      query: "SELECT 999 as custom;"
-
+    pgconf_eu_demo:
+      query: "SELECT 1008 as custom;"
       metrics:
         - custom:
             usage: "GAUGE"
             description: "Custom metric"
-    # pghyd_demo:
-    #   query: "SELECT 121 as participants;"
+    # simple_demo:
+    #   query: "SELECT 1008 as participants;"
 
     #   metrics:
     #     - participants:
     #         usage: "GAUGE"
-    #         description: "Number of participants in pghyd"
+    #         description: "Number of participants in the meeting"

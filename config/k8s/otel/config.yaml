@@ -4,7 +4,7 @@ receivers:
       grpc:
   prometheus_simple/cnpg:
     collection_interval: 10s
-    endpoint: "10.244.0.23:9187"
+    endpoint: "10.244.0.20:9187"
   postgresql:
     endpoint: postgres.postgres.svc.cluster.local:5432
     username: demo
